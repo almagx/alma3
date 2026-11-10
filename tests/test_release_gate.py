@@ -113,7 +113,9 @@ class ReleaseGateCandidateTests(unittest.TestCase):
             GATE["_citation_value"](),
             "ALMA Genomics Inc. (2026). ALMA3 (Version 3.1.2) [Computer software]. "
             "https://github.com/almagx/alma3\n\n"
-            "Manuscript in preparation.",
+            "Orsini P, Saksena A, Ghavami M, et al. An Epigenomic Foundation Model for "
+            "Hierarchical WHO/ICC Classification of Hematolymphoid Tumors [abstract H071]. "
+            "*J Mol Diagn.* 2026;28(11 suppl):S59.",
         )
 
 

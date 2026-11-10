@@ -34,7 +34,6 @@ class RepositoryBoundaryTests(unittest.TestCase):
             "ALMA Genomics Inc. (2026). ALMA3 (Version 3.1.2) [Computer software].",
             readme,
         )
-        self.assertIn("Manuscript in preparation.", readme)
 
     def test_source_tree_is_inference_only(self) -> None:
         modules = {
