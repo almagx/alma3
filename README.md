@@ -139,8 +139,6 @@ For `type=Total` rows, use column 4 `mod_score` and column 6 coverage. Do not us
 
 <details><summary><strong>Citation</strong></summary>
 
-ALMA Genomics Inc. (2026). ALMA3 (Version 3.1.2) [Computer software]. https://github.com/almagx/alma3
-
 Orsini P, Saksena A, Ghavami M, et al. An Epigenomic Foundation Model for Hierarchical WHO/ICC Classification of Hematolymphoid Tumors [abstract H071]. *J Mol Diagn.* 2026;28(11 suppl):S59.
 
 </details>

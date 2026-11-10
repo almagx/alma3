@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use ALMA3 in academic work, please cite this software. The manuscript citation will be added when available."
+message: "If you use ALMA3 in academic work, please cite the published abstract below."
 type: software
 title: "ALMA3"
 version: "3.1.2"
@@ -8,3 +8,59 @@ authors:
   - name: "ALMA Genomics Inc."
 repository-code: "https://github.com/almagx/alma3"
 url: "https://almagx.com/atlas"
+preferred-citation:
+  type: article
+  title: "An Epigenomic Foundation Model for Hierarchical WHO/ICC Classification of Hematolymphoid Tumors"
+  authors:
+    - family-names: Orsini
+      given-names: "P."
+    - family-names: Saksena
+      given-names: "A."
+    - family-names: Ghavami
+      given-names: "M."
+    - family-names: Do
+      given-names: "E."
+    - family-names: Brugnoli
+      given-names: "A."
+    - family-names: Cortes
+      given-names: "L. Gustavo Ferreira"
+    - family-names: Kurtz
+      given-names: "K."
+    - family-names: Kagami
+      given-names: "L. A. T."
+    - family-names: Buckley
+      given-names: "D."
+    - family-names: Niu
+      given-names: "N."
+    - family-names: Saunders
+      given-names: "C."
+    - family-names: Shastri
+      given-names: "V."
+    - family-names: Triche
+      given-names: "T."
+    - family-names: Farrow
+      given-names: "E."
+    - family-names: Halldórsson
+      given-names: "S."
+    - family-names: Campregher
+      given-names: "P. Vidal"
+    - family-names: Santos
+      given-names: "F. P. S."
+    - family-names: Raca
+      given-names: "G."
+    - family-names: Starostik
+      given-names: "P."
+    - family-names: Rashid-Kolvear
+      given-names: "F."
+    - family-names: Lamba
+      given-names: "J."
+    - family-names: Marchi
+      given-names: "F."
+  journal: "The Journal of Molecular Diagnostics"
+  year: 2026
+  volume: 28
+  issue: "11 suppl"
+  start: "S59"
+  status: abstract
+  notes: "Abstract H071"
+  url: "https://www.jmdjournal.org/article/S1525-1578%2826%2900179-0/pdf#page=59"

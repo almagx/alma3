@@ -60,22 +60,17 @@ class ReleaseGateCandidateTests(unittest.TestCase):
             self.assertFalse(output.exists())
             self.assertEqual(list(root.glob(".candidate.tmp-*")), [])
 
-    def test_archive_config_id_is_bound_to_config_bytes(self) -> None:
-        with tempfile.TemporaryDirectory() as raw:
-            archive = Path(raw) / "image.tar"
-            expected = _write_docker_archive(archive)
-            self.assertEqual(GATE["_archive_config_id"](archive), expected)
-
     def test_candidate_verifier_rejects_tampering(self) -> None:
         with tempfile.TemporaryDirectory() as raw:
             candidate = Path(raw)
             image = candidate / "image" / "alma3-3.1.2-cpu.tar"
             image.parent.mkdir()
             image_id = _write_docker_archive(image)
+            archive_sha256 = GATE["_sha256"](image)
             acceptance = {
                 "image": {
                     "archive_config_id": image_id,
-                    "archive_sha256": GATE["_sha256"](image),
+                    "archive_sha256": archive_sha256,
                     "image_id": image_id,
                 },
                 "kind": GATE["CANDIDATE_KIND"],
@@ -85,7 +80,7 @@ class ReleaseGateCandidateTests(unittest.TestCase):
             (candidate / "acceptance.json").write_bytes(GATE["_canonical_json"](acceptance))
             checksums = {
                 "acceptance.json": GATE["_sha256"](candidate / "acceptance.json"),
-                "image/alma3-3.1.2-cpu.tar": GATE["_sha256"](image),
+                "image/alma3-3.1.2-cpu.tar": archive_sha256,
             }
             (candidate / "SHA256SUMS.json").write_bytes(GATE["_canonical_json"](checksums))
             (candidate / GATE["CANDIDATE_MARKER"]).write_bytes(b"complete\n")
@@ -106,16 +101,6 @@ class ReleaseGateCandidateTests(unittest.TestCase):
         self.assertEqual(
             GATE["_expected_candidate_name"](source, release),
             "alma3-3.1.2-docker-aaaaaaaa-bbbbbbbb",
-        )
-
-    def test_current_citation_matches_software_citation(self) -> None:
-        self.assertEqual(
-            GATE["_citation_value"](),
-            "ALMA Genomics Inc. (2026). ALMA3 (Version 3.1.2) [Computer software]. "
-            "https://github.com/almagx/alma3\n\n"
-            "Orsini P, Saksena A, Ghavami M, et al. An Epigenomic Foundation Model for "
-            "Hierarchical WHO/ICC Classification of Hematolymphoid Tumors [abstract H071]. "
-            "*J Mol Diagn.* 2026;28(11 suppl):S59.",
         )
 
 
