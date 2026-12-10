@@ -137,6 +137,13 @@ For `type=Total` rows, use column 4 `mod_score` and column 6 coverage. Do not us
 
 </details>
 
+## Container releases
+
+Validate standalone image builds with [the release gate](scripts/release-gate).
+Publish approved images to `ghcr.io/almagx/alma3` using the version and full build tags recorded by the gate.
+Record the registry digest, source commit, and model manifest checksum in the GitHub release for that version.
+Keep Docker exports in temporary release scratch through verification, then remove them once the exact image is available from the registry.
+
 <details><summary><strong>Citation</strong></summary>
 
 Orsini P, Saksena A, Ghavami M, et al. An Epigenomic Foundation Model for Hierarchical WHO/ICC Classification of Hematolymphoid Tumors [abstract H071]. *J Mol Diagn.* 2026;28(11 suppl):S59.
